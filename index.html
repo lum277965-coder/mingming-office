@@ -1181,6 +1181,11 @@ ul{list-style:none;margin:0;padding:0}
 #gradSheet .jd-link.primary{background:linear-gradient(140deg,#E28FA3,#C9788F);box-shadow:0 10px 20px -14px rgba(200,120,140,.95)}
 #gradSheet .jd-link.ghost{color:#A8647A;border-color:rgba(226,143,163,.32)}
 #gradSheet .block h3{color:#A8647A}
+#gradSheet .jd-links{flex-direction:row;flex-wrap:wrap;gap:6px;padding:11px 18px calc(11px + env(safe-area-inset-bottom) * .5)}
+#gradSheet .jd-link{flex:1 1 46%;padding:9px 10px;font-size:11px;min-width:0}
+#gradSheet .jd-link.primary{flex-basis:100%;padding:10px 10px}
+#gradSheet .jd-link.ghost{font-size:10.5px}
+#gradSheet .jd-link span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #gradSheet .gr-ul li::before{background:#E28FA3}
 #gradSheet .pill{color:#A8647A;background:#FBEBEE;border-color:rgba(226,143,163,.24)}
 #gradSheet .gr-work{padding:8px 0;border-top:1px dashed rgba(226,143,163,.24)}
@@ -6306,7 +6311,7 @@ body.pre .lock{opacity:0 !important;visibility:hidden !important;transition:none
       (kw ? '<div class="gr-kw">' + kw + '</div>' : '') +
       '<div class="gr-lab-foot">' +
         (homeLink ? '<a class="gr-mini primary" href="' + escHtml(homeLink.href) + '" target="_blank" rel="noopener">🔗 홈페이지</a>' : '') +
-        (mailLink ? '<a class="gr-mini" href="' + escHtml(mailLink.href) + '">✉ 메일</a>' : '') +
+        (mailLink ? '<a class="gr-mini" href="' + escHtml(mailLink.href) + '">✉️ 메일</a>' : '') +
         '<span class="more">자세히 보기 ›</span>' +
       '</div>' +
       '</article>';
@@ -6453,7 +6458,7 @@ body.pre .lock{opacity:0 !important;visibility:hidden !important;transition:none
       ? links.map(function (x, i) {
           return '<a class="jd-link ' + (i === 0 ? 'primary' : 'ghost') + '" href="' + escHtml(x.href) + '" ' +
             (x.href.indexOf('mailto:') === 0 ? '' : 'target="_blank" rel="noopener"') + '>' +
-            (x.href.indexOf('mailto:') === 0 ? '✉ ' : '🔗 ') + escHtml(x.label || '링크') + '</a>';
+            '<span>' + (x.href.indexOf('mailto:') === 0 ? '✉️ ' : '🔗 ') + escHtml(x.label || '링크') + '</span></a>';
         }).join('')
       : '<p class="jd-empty">링크는 아직 없어요.</p>';
 
